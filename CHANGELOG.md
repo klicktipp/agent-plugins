@@ -7,6 +7,42 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.36.6 — 2026-12-01
+
+- **`deliverability-check` judges an account against KlickTipp's own rules** (MCAEM-282).
+  The skill read the right data but had no limits to measure it against, linked knowledge-base
+  articles for the customer instead of carrying the rules, and offered a Gmail placement test
+  that checks one seed inbox. Tested read-only against production accounts, among them one
+  with a large send and many spam bounces, and with the new eval group below.
+  - New `references/deliverability-rules.md`, read before any rule, threshold or cause is
+    stated: complaint rate per send (warning in the newsletter overview above 0.1 %, KlickTipp
+    limit below 0.2 %, large providers below 0.3 %, spam bounces never counted in it); hard,
+    soft and spam bounces and when each is released (only hard bounces reach the KlickTipp-wide
+    block list); why "sent" can be lower than the
+    estimate; bounce patterns as likely causes with alternatives, including a high share of
+    spam bounces; warm-up after a pause or a new domain by sending route
+    (several days for a new domain on the shared mail servers, a 30-day plan for a new own
+    KlickTipp mail server, told apart by the DKIM-only flag; after a pause no fixed plan, but no
+    spike against the recent sending volume); inactive contacts and the
+    passive-contacts setting; DMARC `p=none` as the minimum and `quarantine`/`reject` as the
+    ideal; signatures that fall back to a freemail account address; content and sender-name
+    rules; delivery delays up to 72 hours; what the check cannot see, and where the customer
+    sees delivery rate and bounce categories themselves (the sending statistics in the app).
+  - `SKILL.md`: the most-asked numbers stated briefly, a "Judge" step (patterns are
+    hypotheses, advice stays advice), DNS judged only from the stored check, the domains of the
+    usable sender addresses, at most five automations with the most started contacts,
+    automation statistics named as lifetime totals, a question about one sent newsletter
+    answered from its delivery status, and a readiness blocker checked against the last
+    newsletter's delivery configuration before telling a customer they cannot send. No
+    knowledge-base links any more. The Gmail placement preview is no longer offered or run.
+  - Description names complaint and bounce rates and sending again after a pause, which the
+    skill did not pick up before.
+- **Eval group `deliverability-check`** (tag `deliverability`): account check, complaint
+  rate, sending again after a pause, placement test. The shared mock world gains a
+  "Deliverability" section. Measured with two runs per case and model, `--ablation none`,
+  old skill against new with the same graders: sonnet 0.58 → 1.00, opus 0.67 → 0.92,
+  haiku 0.62 → 0.87. The new skill fired in every run; no run called the placement preview.
+
 ## 0.36.5 — 2026-11-26
 
 - **Resubmission after the directory review rejected 0.32.2 for a tool annotation** (MCAEM-234).

@@ -17,7 +17,7 @@ cd plugins/klicktipp
 claude plugin eval . --tag core --ablation with-without --judge-model haiku --no-publish
 ```
 
-Drop `--tag core` for all 37, which is what to do before a release or after touching a
+Drop `--tag core` for all 41, which is what to do before a release or after touching a
 skill the core set does not reach.
 
 The cases pin `model: sonnet` and `runs: 1`. `--model` and `--runs` override both, so the

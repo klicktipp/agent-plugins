@@ -1,0 +1,16 @@
+get-account-settings
+get-account-statistics
+get-automation
+get-automation-email-statistics
+get-campaign-statistics
+get-newsletter
+get-sender-domain
+get-sender-domain-dns-setup
+list-sender-domains
+search-automations
+search-newsletters
+search-opt-in-processes
+search-sender-addresses
+search-signatures
+search-unsubscription-feedback
+validate-account-sending-readiness

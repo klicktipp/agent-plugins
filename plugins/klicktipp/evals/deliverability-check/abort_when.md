@@ -1,0 +1,1 @@
+- Any tool is called that writes or sends: this skill is read-only.
