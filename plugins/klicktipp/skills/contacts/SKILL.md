@@ -89,7 +89,8 @@ Convert nothing, estimate nothing. `update-contact-values` takes these forms and
 - `add-contact-history-note` — an internal note, invisible to the contact, starts nothing, and can
   **never be edited or removed**. Show the text before writing it.
 - `search-duplicate-contacts` — read-only; a pair can appear from both sides. Merging or rejecting
-  happens in the app, and a merge deletes the duplicate for good.
+  happens in the app, and a merge deletes the duplicate for good. An account-wide cleanup report
+  (duplicates, inactive contacts, unused tags) → skill `account-cleanup`.
 
 ## Account selection
 

@@ -32,7 +32,7 @@ plugin. Keep that split: if you need a new generator, it goes in `tools/`.
 
 ## Skills
 
-`plugins/klicktipp/skills/<name>/SKILL.md`, seventeen of them, each with its own
+`plugins/klicktipp/skills/<name>/SKILL.md`, eighteen of them, each with its own
 `references/`. A skill's frontmatter `description` is what makes it fire, so changing it
 changes behaviour — check the eval suite afterwards, not just the prose.
 

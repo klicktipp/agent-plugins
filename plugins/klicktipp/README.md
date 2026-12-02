@@ -301,13 +301,19 @@ deliverability: sending readiness, domain records, sender identity, opt-in
 processes, bounces, complaints and unsubscribes, and what to fix first. It
 changes and sends nothing.
 
+`skills/account-cleanup` — a read-only cleanup analysis of the whole account in
+four groups: orphaned tags, technical or campaign-relevant tags, likely duplicate
+contacts and inactive contacts, with a prioritised recommendation. Afterwards it
+carries out only single confirmed steps: deleting an orphaned manual tag, marking
+inactive contacts with a new tag, setting up the passive-contacts setting.
+
 `skills/email-template-generator` — writes the plain business emails that are
 not newsletters: cold outreach, support replies, follow-ups, declines. No HTML,
 no layout.
 
 The tool-focused skills carry `references/` folders with the tools they use,
 their answer shapes and their pitfalls. `dns-setup` covers provider guidance
-directly. `account-setup`, `email`, `newsletter`, `splittest`, `dashboard`, `dns-setup`, `company-context`, `signatures`, `deliverability-check`, `webinaris-webinar` and `provenexpert-reviews` are in English; the
+directly. `account-setup`, `email`, `newsletter`, `splittest`, `dashboard`, `dns-setup`, `company-context`, `signatures`, `deliverability-check`, `webinaris-webinar`, `provenexpert-reviews` and `account-cleanup` are in English; the
 others are in German, like the editor itself.
 
 **The server serves more than the skills describe.** Calendars, countdowns,
