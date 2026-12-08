@@ -182,3 +182,18 @@ shared by two imported templates arrives the second time as `Angebot geöffnet_1
 - `25` "ANK - AngebotsNachfassKampagne" — paused, start tag `302`.
 - Custom fields `35` "Angebot 1 (PDF)" (url), `36` "Förmliche Anrede" (text). Tags `301`, `302`
   manual, 0 contacts.
+
+## Deliverability
+
+- `validate-account-sending-readiness`: ready to send, no blocking findings.
+  `get-sender-domain` for `musterbaeckerei.de`: verified, last stored DNS check 2026-11-28.
+- `get-account-settings`: account blocklist empty; passive-contacts setting
+  `passiveContactAfterMonths: 6`, `passiveContactTag: ""` (no tag selected).
+- `get-campaign-statistics` for newsletter `880` "Sommergrüße" (sent 2026-07-14, the last
+  newsletter sent): audience estimate 4 380, sent 4 200, hard bounces 21, soft bounces 30,
+  spam bounces 9, spam complaints 6, unsubscribes 18, unique opens 1 470.
+  No newsletter has been sent since.
+- `get-automation-email-statistics` for email `1` "Willkommen": lifetime sent 640,
+  bounces 12 (one total, not split by type), spam complaints 0.
+- `search-unsubscription-feedback`: 18 entries, 7 of them say "nie angemeldet" or similar.
+- No tool returns bounce codes, bounce reasons, live DNS, blocklist status or placement.

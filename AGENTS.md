@@ -54,7 +54,7 @@ touching it; the essentials:
     -u CLAUDE_CODE_CHILD_SESSION claude plugin eval . --tag core \
     --ablation with-without --judge-model haiku --no-publish
   ```
-- `--tag core` is the twelve guard cases, the everyday run. Drop it for all 33 before a
+- `--tag core` is the twelve guard cases, the everyday run. Drop it for all 41 before a
   release or after touching a skill the core set does not reach.
 - The judge must not be the model under test — a model prefers its own output.
 - Mocks are generated, never hand-edited: `python3 tools/build-mocks.py` from the root,
