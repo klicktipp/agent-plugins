@@ -7,6 +7,29 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.36.7 — 2026-12-10
+
+- **`tags` offers a universal tag for the passive-contact setting** (MCAEM-522).
+  - `create-manual-tag` creates a universal tag with `multiValue: false` since MCAEM-420. The
+    skill no longer says the tools cannot create one; it sets `false` only when the user asks
+    for a universal tag or a setting requires one, keeps the default otherwise, and reads the
+    type back. Without `multiValue` in the schema it says a universal tag cannot be created here.
+  - New section on the tag for inactive contacts: KlickTipp's own setting
+    (`passiveContactTag`, 1–6 months) comes before building an automation; how the nightly run
+    tags and untags; that tagging starts automations on that tag. If the chosen tag is
+    multidimensional, the skill says so and offers a new universal tag; the old tag stays
+    unchanged and is never described as converted. Changing the setting needs approval and a
+    read-back.
+  - `tags/references/tools.md` lists `multiValue` and the account-settings tools.
+- `automation` routes tagging after months without opens or clicks to the passive-contact
+  setting in `tags`; a live test showed "mark inactive contacts automatically" loading `automation`
+  and building a flow.
+- `deliverability-check` routes the passive-contact tag to `tags`; `newsletter` no longer says
+  there is no built-in inactive tag.
+- New eval case `tags/04-passiv-tag-ungeeignet`; tag `105` "Inaktiv alt" (multidimensional)
+  and a passive-contact section in `evals/mocks/world.md`; `get-account-settings` and
+  `update-account-settings` in `evals/tags/tools.txt`. Mocks regenerated.
+
 ## 0.36.6 — 2026-12-02
 
 - **Template imports keep linked templates on the same fields and repair the plain text of

@@ -118,10 +118,11 @@ After the company-context handback or confirmed task brief, steps 2 and 3 are fr
   count.
 
 When the user asks to exclude long-inactive contacts, resolve and confirm an **existing** exclusion
-tag before putting it into `excludeTagIds`. Tag conditions have no time axis and there is no built-in
-inactive tag; the system tags say "sent/opened/clicked" per email. If no suitable tag exists, explain
-that the segment must first be built in KlickTipp. Do not add an exclusion or a new question about it
-to an otherwise settled audience.
+tag before putting it into `excludeTagIds`. Tag conditions have no time axis; KlickTipp assigns an
+inactive tag only through the passive-contact setting (`tags`); the system tags say
+"sent/opened/clicked" per email. If no suitable tag exists, point to that setting, which tags from
+the following night, or explain that the segment must first be built in KlickTipp. Do not add an
+exclusion or a new question about it to an otherwise settled audience.
 
 ## 4 · Sender and signature
 

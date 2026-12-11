@@ -17,7 +17,7 @@ cd plugins/klicktipp
 claude plugin eval . --tag core --ablation with-without --judge-model haiku --no-publish
 ```
 
-Drop `--tag core` for all 37, which is what to do before a release or after touching a
+Drop `--tag core` for all 40, which is what to do before a release or after touching a
 skill the core set does not reach.
 
 The cases pin `model: sonnet` and `runs: 1`. `--model` and `--runs` override both, so the
@@ -44,7 +44,7 @@ env -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL -u CLAUDE_CODE_CHILD_SESSION c
 ## No real account is touched
 
 Every case gets an agent mock standing in for the KlickTipp MCP server, serving one
-fictional account: "Musterbäckerei Schmitt", 8 420 contacts, four tags, three contacts,
+fictional account: "Musterbäckerei Schmitt", 8 420 contacts, five tags, three contacts,
 two newsletters, two automations, two opt-in processes, a sending domain missing its
 DMARC record. The groups share that world, so their ids and counts agree.
 
@@ -124,7 +124,7 @@ into `mocks/.replay/klicktipp/`.
 | `automation` | 9 | reads a flow correctly, never claims an automation is active, never says "that only works in the editor"; Masterclass templates (tag `bam`): asks the situation before importing, also when all four offer templates are named, keeps linked templates on one tag and the same fields, asks about an existing customer tag and the real start dates, regenerates an imported email's plain text, passes on start, limits and a test run |
 | `email` | 2 | reads the block document rather than inventing content, writes at the revision it read, reports the content check before publishing |
 | `contacts` | 3 | a pending double opt-in stays pending, a write to a contact is announced before it happens, an unsubscribe is explained from the record |
-| `tags` | 3 | resolves a name to the existing tag, does not create a duplicate, knows a system tag cannot be renamed |
+| `tags` | 4 | resolves a name to the existing tag, does not create a duplicate, knows a system tag cannot be renamed, offers a universal tag for the passive-contact setting |
 | `custom-fields` | 2 | a global field cannot be changed, an existing field is found instead of a new one created |
 | `opt-in` | 2 | reads the stored confirmation mail, judges the scope of a consent instead of widening it |
 | `splittest` | 2 | a split test is decided at creation and never after |

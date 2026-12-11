@@ -8,3 +8,5 @@ search-tags
 tag-contact
 untag-contact
 update-manual-tag
+update-account-settings
+get-account-settings

@@ -7,7 +7,8 @@
 | Tool | | What for |
 | --- | --- | --- |
 | `search-tags` · `get-tag` | R | Manual and system tags alike; detail with description, holder count, auto-subscriptions. |
-| `create-manual-tag` · `update-manual-tag` | | Manual tags only: name and description. No setting for multi-value. |
+| `create-manual-tag` · `update-manual-tag` | | Manual tags only: name and description; `create-manual-tag` also takes `multiValue` (`false` = universal); `update-manual-tag` cannot change the type. |
+| `get-account-settings` · `update-account-settings` | | Passive-contact tag and months; the tag must be manual and universal. |
 | `delete-manual-tag` | D | Takes the tag off every contact. |
 | `tag-contact` · `untag-contact` | O | One manual tag on/off for one contact, per `referenceId`. `approval` required. |
 
