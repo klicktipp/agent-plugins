@@ -49,7 +49,7 @@ If no existing HTML is at hand, you design freely by the rules below.
 ## Writing import HTML
 
 As soon as you produce HTML that goes through `replace-email-editor-content-from-html` — editing existing email HTML or
-making foreign HTML importable — **read `references/html-authoring.md` first**. That is where the
+making foreign HTML importable — **read `html-authoring.md` first**. That is where the
 mandatory rules live: the scaffold, the twelve-column grid, the editor's block classes, what is
 permitted in CSS and images, the KlickTipp variables, the mandatory footer, valid HTML, and the
 quality check before output.

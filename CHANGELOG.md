@@ -7,6 +7,20 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.36.8 — 2026-12-11
+
+- **`email` references point at files that exist.** Six links in `references/authoring.md`,
+  `existing-html.md` and `styling.md` read `references/blocks.md`, `references/html-authoring.md`,
+  `references/document-skeleton.json` and `references/simple-schema/`. The files sit next to them,
+  so the links resolved to `email/references/references/…`; they now name the sibling directly.
+- **Two count limits dropped, the brevity they asked for kept.** The HTML output note in
+  `email/SKILL.md` is "a short note" instead of "at most two sentences"; the exploratory brief in
+  `newsletter/SKILL.md` stays "one short question" without "at most four parts".
+- **The content-replacement failure is told in the present tense** (`email/SKILL.md`,
+  `references/content-replacement.md`). Rule and failure pattern are unchanged.
+- All from a prompt audit of the seventeen skills. The pinned date in
+  `references/adding-blocks.md` stays: the retired tool names there keep an agent from inventing them.
+
 ## 0.36.6 — 2026-12-02
 
 - **Template imports keep linked templates on the same fields and repair the plain text of

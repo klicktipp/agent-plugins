@@ -1,9 +1,9 @@
 # Replacing content — a procedure
 
 The most common request and the one that breaks the most: "here is the new text, put it into the
-newsletter". This happened: an agent removed a divider, the video button, a sub-heading and a
-paragraph because the text file did not mention them. The request was "replace the text", the result
-was a different design.
+newsletter". The typical failure: an agent removes a divider, the video button, a sub-heading and a
+paragraph because the text file does not mention them. The request was "replace the text", the result
+is a different design.
 
 **The rule of thumb:** after a text replacement the newsletter has **the same number and order of
 blocks as before**, only with different text. If your result differs, it was not a text replacement

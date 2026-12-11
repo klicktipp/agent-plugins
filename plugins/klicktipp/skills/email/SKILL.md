@@ -148,8 +148,8 @@ Styling (four levels, named values instead of CSS) → `references/styling.md`. 
 ## Replacing is not tidying up
 
 New text goes into exactly the blocks the source has something for. **Everything else stays.** A
-block the source says nothing about is not a block that should go. This happened: an agent removed a
-divider, a video button, a sub-heading and a paragraph because the text file did not mention them.
+block the source says nothing about is not a block that should go. The typical failure: an agent removes a
+divider, a video button, a sub-heading and a paragraph because the text file does not mention them.
 
 Rule of thumb: **after a text replacement the newsletter has the same number and order of blocks as
 before.** If it does not, it was not a replacement — and then it needed consent first. Procedure →
@@ -277,7 +277,7 @@ yourself** to store it with `replace-email-editor-content-from-document`.
 
 Only for the two ways with HTML in hand (editing existing, making foreign HTML importable): output
 the finished HTML in a code block and nothing beside it. For an edit, the **complete** document, not
-a fragment, not a diff. At most two sentences below it when a rule violation was deliberately left
+a fragment, not a diff. Below it, a short note only when a rule violation was deliberately left
 alone, a correction was forced, or a layout question is open.
 
 Whoever builds through the block tools outputs no HTML but reports what was created and decided.

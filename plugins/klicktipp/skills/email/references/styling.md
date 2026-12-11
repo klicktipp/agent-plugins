@@ -29,4 +29,4 @@ there. The typography of a text block does not belong here either: it sits in th
 markup, so in `update-email-editor-text` — offering it in two places would mean two answers to one question.
 
 **Which field a block kind has, which tool writes it and what to watch out for is in
-`references/blocks.md`, one row per kind.**
+`blocks.md`, one row per kind.**

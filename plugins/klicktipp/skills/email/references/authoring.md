@@ -13,8 +13,8 @@ way is in `SKILL.md` and you do not need this file.
   conversion cost listed in `importWarnings`.
 
 Only when **none** of these exists does the body genuinely come into being — and even then it belongs
-in one call: write the document yourself (`references/document-skeleton.json` for the form,
-`references/simple-schema/` for the fields) and store it with `replace-email-editor-content-from-document`.
+in one call: write the document yourself (`document-skeleton.json` for the form,
+`simple-schema/` for the fields) and store it with `replace-email-editor-content-from-document`.
 
 **Why this is not a matter of taste.** Every tool call costs 15–30 seconds, most of it not in the
 server but in the model ahead of it. Assembling an email out of fifteen blocks is fifteen rounds plus
@@ -65,7 +65,7 @@ and siblings on the row keep the content away from the row's edge, the column va
 column's.
 
 If HTML already exists — from an agency, from another tool — `replace-email-editor-content-from-html` is the way for it
-(see "Editing existing HTML" and the mandatory rules in `references/html-authoring.md`). **But do not
+(see "Editing existing HTML" and the mandatory rules in `html-authoring.md`). **But do not
 write HTML just to import it.** The conversion costs what `importWarnings` lists, and what you have
 just built is already a document — the block tools get there without the detour.
 
@@ -78,7 +78,7 @@ just built is already a document — the block tools get there without the detou
    split test's settings you ask for rather than choose — and whatever you did choose yourself, you
    name as your choice and never as a default.
 2. **Store the whole body in one call** — after the routing question above. If you write the document
-   yourself, `references/blocks.md` is still the source for what fields each block kind carries; the
+   yourself, `blocks.md` is still the source for what fields each block kind carries; the
    add tools and the document know the same fields. Only if it
    has to be block by block: `add-email-editor-row`, then the blocks inside it — heading, paragraph, image,
    button, list, spacer as the basic kit.
