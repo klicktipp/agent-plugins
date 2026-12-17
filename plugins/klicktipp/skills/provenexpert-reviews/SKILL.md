@@ -22,8 +22,8 @@ Gmail/Googlemail address (optional branch) → request + reminder with the Googl
 → a click counts as done (Google reports no rating back)
 ```
 
-Needed: ProvenExpert account, KlickTipp plugin signed in, the browser extension if you are to make
-the ProvenExpert changes yourself.
+Needed: ProvenExpert account and KlickTipp plugin signed in. You make the ProvenExpert changes
+yourself only if a browser tool is already available in this session; never ask the user to add one.
 
 Build on the `automation` skill for the campaign mechanics and on `email` for mail content. This
 skill adds the order, the template and what is specific to ProvenExpert. The click paths live in
@@ -39,8 +39,8 @@ do not copy them.
   exist in KlickTipp after a survey has been synced. Never import or wire the campaign before step 3
   of Order succeeded.
 - Changes in ProvenExpert or KlickTipp: list them first (screen/object, field, old → new), one "ok",
-  then apply and read back. With the browser extension you make the ProvenExpert changes yourself;
-  without it, guide one screen at a time.
+  then apply and read back. With a browser tool already available in this session you make the ProvenExpert
+  changes yourself; otherwise guide one screen at a time.
 - The user signs in and authorises the connection; never type passwords.
 - Nothing goes live without the user; activation via `prepare-automation-activation`.
 - Copy belongs to the user; you set links, placeholders and the survey, not the wording.
@@ -52,7 +52,7 @@ do not copy them.
 | 1 | Which tag(s) mark the purchase (shop, payment provider, campaign)? May I add the action tag as "Automatische Tag-Vergabe" to them? | yes, on every purchase tag of this product | The campaign starts on the action tag and removes it; the purchase tag alone starts nothing and must never be removed. |
 | 2 | Which product or service is rated? New survey or an existing one? | new survey named after the product | A person can rate each survey only once; different products need different surveys. |
 | 3 | Name and prefix of the campaign | "<Produkt> Bewertung" | Keeps tags and mails of each survey apart. |
-| 4 | Is the browser extension connected, may I make the ProvenExpert changes? | ask | Decides between doing and guiding. |
+| 4 | Only if a browser tool is available in this session: may I make the ProvenExpert changes? | ask | Decides between doing and guiding. |
 | 5 | Should someone on your team get a copy of the improvement mail (address in BCC)? | no | Lets the team follow up on a low rating. Ask it in these words; if the answer is no, say nothing more about it. |
 | 6 | Do you have a Google business profile? If yes, its review link ("Rezensionen anfordern"). | ask | Contacts with a Gmail/Googlemail address get the Google mails instead. Without a link, remove the Google branch ([references/klicktipp-adapt.md](references/klicktipp-adapt.md) § Adapt 4). |
 
@@ -130,7 +130,6 @@ Google only as the optional Gmail branch of this template. Review campaigns for 
 
 ## Sources
 
-- KlickTipp knowledge base: "ProvenExpert mit KlickTipp verbinden" (link in
-  [references/provenexpert-setup.md](references/provenexpert-setup.md)); use it for click paths
-  only, never its campaign template.
-- ProvenExpert help: https://help.provenexpert.com/de
+Written from the KlickTipp knowledge base article "ProvenExpert mit KlickTipp verbinden" and the
+ProvenExpert help. Everything needed at runtime is in this skill and its references; do not fetch
+those pages, and never use the article's campaign template.

@@ -7,6 +7,20 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.36.9 — 2026-12-17
+
+- **Package cleaned up for the Claude plugin directory review** (MCAEM-116; 0.36.6 was
+  refused).
+  - `dns-setup` no longer ships hoster guides and no longer offers DNS-provider MCP servers,
+    command-line clients or installers. It explains each record, lists the common mistakes at
+    any DNS host and checks the records in KlickTipp.
+  - `provenexpert-reviews` no longer fetches help pages at runtime; browser-tool wording in
+    `provenexpert-reviews` and `webinaris-webinar` no longer names a specific extension;
+    `company-context` no longer lists Claude memory as a source.
+  - New CI step `.github/scripts/check_package.py`: undeclared MCP servers, package installs,
+    download-and-run and offers of other connectors fail validation.
+- New dns-setup eval case (02) and the plugin icon in `.claude-plugin/`.
+
 ## 0.36.6 — 2026-12-02
 
 - **Template imports keep linked templates on the same fields and repair the plain text of

@@ -78,6 +78,6 @@ request and reminder still names the template's survey, and **no check reports i
 Default: on every purchase tag of this product, add the action tag under "Automatische
 Tag-Vergabe" (tag settings, "Erweiterte Einstellungen"). It fires on the first purchase and again
 on a repeat purchase, even if the purchase tag is already on the contact. The MCP can only read it
-(`get-tag` → `subscribesToTagIds`), so set it with the browser extension or guide the user. It
+(`get-tag` → `subscribesToTagIds`), so set it with a browser tool already available in this session or guide the user. It
 changes the user's existing tag: list it and get an "ok". Never start the review campaign on the
 purchase tag itself — it removes its start tag.

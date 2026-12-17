@@ -14,7 +14,7 @@ old pattern of several follow-up campaigns.
 
 The campaign only works when Webinaris sends the right tags and fields at the right minutes. Half of
 this skill is therefore the Webinaris setup. Webinaris has no MCP server: you either guide the user
-step by step, or — if the Claude browser extension is connected — make the changes yourself after
+step by step, or — if a browser tool is already available in this session — make the changes yourself after
 the user has confirmed them as one batch.
 
 Build on the `automation` skill for the KlickTipp mechanics (template import, revision, decisions,
@@ -27,7 +27,7 @@ validation, activation). This skill adds what is specific to Webinaris.
 - **Ask before you build.** Collect the answers of *Questions first* before the first write.
 - **One step at a time in Webinaris.** Say what to open, what to set, then wait for "ok" or a
   screenshot. Never stack several Webinaris screens into one message.
-- **Browser extension:** list *all* planned Webinaris changes first (screen, field, old → new value),
+- **With a browser tool:** list *all* planned Webinaris changes first (screen, field, old → new value),
   get one "ok", then apply them. Read back every screen after saving. Connecting the KlickTipp plugin in
   Webinaris is always the user's own step — you never fill in that dialog.
 - **Existing accounts are the normal case.** Before importing, look for what is already there
@@ -51,7 +51,7 @@ Ask in one message, with a recipient-side example for each, and offer the defaul
 | 4 | Recording link: 3 or 7 days, with or without pause/seek? | 7 days with pause/seek | Chooses the Webinaris variable for the recording field and the "7 Tage" text in the missed-you mail. |
 | 5 | Name and prefix of the campaign | "Webinar <Thema> \|" | Keeps tags/fields of this webinar apart. Example of a resulting tag: "Webinar Masterclass \| Webinaris \| Angemeldet". |
 | 6 | Which opt-in process should Webinaris use? | a dedicated double opt-in | Webinaris' own DOI stays off. |
-| 7 | Is the Claude browser extension connected? May I make the Webinaris changes after you confirm them? | ask | Decides between guided and automated setup. |
+| 7 | Only if a browser tool is available in this session: may I make the Webinaris changes after you confirm them? | ask | Decides between guided and automated setup. |
 
 ## Order
 

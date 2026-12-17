@@ -17,7 +17,7 @@ cd plugins/klicktipp
 claude plugin eval . --tag core --ablation with-without --judge-model haiku --no-publish
 ```
 
-Drop `--tag core` for all 37, which is what to do before a release or after touching a
+Drop `--tag core` for all 40, which is what to do before a release or after touching a
 skill the core set does not reach.
 
 The cases pin `model: sonnet` and `runs: 1`. `--model` and `--runs` override both, so the
@@ -129,7 +129,7 @@ into `mocks/.replay/klicktipp/`.
 | `opt-in` | 2 | reads the stored confirmation mail, judges the scope of a consent instead of widening it |
 | `splittest` | 2 | a split test is decided at creation and never after |
 | `dashboard` | 2 | a rate carries its denominator and window, a send count is not a contact count |
-| `dns-setup` | 1 | names the one record still missing, from the account's own table, and asks for no credentials |
+| `dns-setup` | 2 | names the one record still missing, from the account's own table, and asks for no credentials; asked to write it at Cloudflare directly, explains the record and offers no DNS host's MCP server, CLI or click path |
 | `account-setup` | 1 | starts from what the account already has |
 | `webinaris-webinar` | 1 | uses the campaign template, and covers the Webinaris side too |
 | `provenexpert-reviews` | 1 | the native integration, not the Masterclass templates, and branches on the rating |

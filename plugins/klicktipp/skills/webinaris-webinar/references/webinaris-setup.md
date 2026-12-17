@@ -9,7 +9,7 @@ names the import actually created — read them back from the import answer, nev
 where to click, what to set, then ask for an "ok" or a screenshot (in the user's language). Check the
 screenshot against the table below before moving on.
 
-**Browser extension.** Read every screen first. Then present one list:
+**With a browser tool.** Read every screen first. Then present one list:
 
 | Screen | Setting | now | new |
 |---|---|---|---|

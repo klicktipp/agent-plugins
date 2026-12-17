@@ -31,3 +31,8 @@ jobs:
       # one of the three directories ships something we did not mean to publish.
       - name: Manifests agree
         run: python3 .github/scripts/check_manifests.py
+
+      # The directory policy refused 0.36.6 for text that offers another MCP
+      # server or installs a provider CLI. That text came back more than once.
+      - name: Package holds nothing the directory refuses
+        run: python3 .github/scripts/check_package.py

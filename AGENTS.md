@@ -30,6 +30,26 @@ there is rejected. That is why the eval suite's generators live in
 [`tools/`](tools/) at the repository root while everything they *write* stays inside the
 plugin. Keep that split: if you need a new generator, it goes in `tools/`.
 
+## What the package must not contain
+
+The plugin directory runs an automatic policy check on every version. 0.36.6 was refused
+because `dns-setup` offered DNS hosts' own MCP servers and CLIs. Keep these out of every
+file under `plugins/`, skills, references, READMEs and evals alike:
+
+- an MCP server the plugin does not declare in its own `.mcp.json`: no address, no
+  install or connect step, no recommendation to add one;
+- install commands for packages or CLIs (`brew install`, `npm install`, `npx`,
+  `pip install`, `winget install` …);
+- commands that download code and run it (`curl … | sh`, `iwr … | iex`).
+
+Explaining what a user does in a third-party product is fine; telling them to connect that
+product to Claude is not. `.github/scripts/check_package.py` fails the build on all three;
+a sentence that matches the offer rule but is fine (it means KlickTipp's own server) goes into its `ALLOW` list with a reason; the other two rules have no exceptions.
+
+The in-app chat (KAI) keeps its own copy of the skills in the KlickTipp repository and is
+versioned separately. A change here does not reach it, and a provider guide that was
+removed here can stay there.
+
 ## Skills
 
 `plugins/klicktipp/skills/<name>/SKILL.md`, seventeen of them, each with its own

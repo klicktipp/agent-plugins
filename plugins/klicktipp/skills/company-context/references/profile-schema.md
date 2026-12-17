@@ -16,7 +16,7 @@ scope:
 profile_status: "candidate | confirmed | conflicted | stale"
 confirmed_at: ""
 sources:
-  - type: "user | website | imprint | privacy_page | file | project_context | memory | klicktipp_account | klicktipp_user_profile"
+  - type: "user | website | imprint | privacy_page | file | project_context | klicktipp_account | klicktipp_user_profile"
     reference: ""
     retrieved_at: ""
     note: ""

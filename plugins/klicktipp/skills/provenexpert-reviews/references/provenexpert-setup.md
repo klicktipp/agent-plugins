@@ -1,9 +1,8 @@
 # ProvenExpert: connection and survey
 
-Click paths change; read the current steps in the KlickTipp article
-https://www.klicktipp.com/de/support/wissensdatenbank/provenexpert/ and the ProvenExpert help
-https://help.provenexpert.com/de before you guide the user. The ProvenExpert API cannot create the
-connection or run the sync — this is UI work.
+Click paths change. If a screen does not match the steps below, ask the user for a screenshot and
+follow what it shows. The ProvenExpert API cannot create the connection or run the sync — this is UI
+work.
 
 ## Connection
 

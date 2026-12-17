@@ -43,7 +43,7 @@ a prompt that has the host set both up itself.
 | `request-sender-domain-dns-check` | ask for a fresh DNS check once the records are set |
 | `validate-account-sending-readiness` | whether the account has a sender path at all: stored DNS state, sender addresses, signatures, opt-in processes, contacts |
 
-No KlickTipp tool writes DNS. The `dns-setup` skill guides provider changes or uses a connected provider integration with the user's approval.
+No KlickTipp tool writes DNS. The `dns-setup` skill reads the records from KlickTipp, explains them and helps the owner enter them at their DNS host, then checks them in KlickTipp.
 
 **Content of one email**
 
@@ -242,8 +242,8 @@ drag-and-drop blocks rather than one undividable wall of text — the HTML
 `skills/newsletter` — the hull around that content: draft, audience, sender and
 reply address, test send, and the dispatch confirmation.
 
-`skills/dns-setup` — sending-domain DNS records, provider-specific setup and
-verification, including the optional assisted mailserver route where available.
+`skills/dns-setup` — sending-domain DNS records: what each one does, how to
+enter it at any DNS host, and verification, including the optional assisted mailserver route where available.
 
 `skills/splittest` — A/B tests: make a newsletter a split test, add and copy
 test arms, set a subject line per arm, and read what changes once a newsletter
@@ -306,16 +306,15 @@ not newsletters: cold outreach, support replies, follow-ups, declines. No HTML,
 no layout.
 
 The tool-focused skills carry `references/` folders with the tools they use,
-their answer shapes and their pitfalls. `dns-setup` covers provider guidance
-directly. `account-setup`, `email`, `newsletter`, `splittest`, `dashboard`, `dns-setup`, `company-context`, `signatures`, `deliverability-check`, `webinaris-webinar` and `provenexpert-reviews` are in English; the
+their answer shapes and their pitfalls. `dns-setup` has no `references/`. `account-setup`, `email`, `newsletter`, `splittest`, `dashboard`, `dns-setup`, `company-context`, `signatures`, `deliverability-check`, `webinaris-webinar` and `provenexpert-reviews` are in English; the
 others are in German, like the editor itself.
 
 **The server serves more than the skills describe.** Calendars, countdowns,
 smart links, tagging pixels, website feedback forms, saved contact audiences,
 saved email templates, SMS newsletters and SMS follow-ups have tools with their
 own descriptions but no skill yet. What a skill says is not available is not
-available: there is, for example, no KlickTipp tool that writes DNS records — `dns-setup` can use a
-separately connected provider integration, or guide the owner through their DNS provider.
+available: there is, for example, no KlickTipp tool that writes DNS records — `dns-setup` explains
+the records and guides the owner while they enter them at their DNS host.
 
 The personalized email block is a case of its own: the add-on behind it is paid
 for separately and the work on it is deferred, and the editor offers the block
