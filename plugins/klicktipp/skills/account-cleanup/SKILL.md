@@ -1,16 +1,17 @@
 ---
 name: account-cleanup
-description: Produces a read-only cleanup analysis of a KlickTipp account in four groups — orphaned tags, technical or campaign-relevant tags, likely duplicate contacts and inactive contacts — with clear criteria, dependencies and a prioritised recommendation, then carries out only single confirmed steps such as deleting an orphaned manual tag, marking inactive contacts with a tag or setting up the passive-contacts setting. Use when someone wants to clean up, tidy or declutter their KlickTipp account, asks which tags can go, how many inactive contacts or duplicates they have, or what to remove, even if they only say "clean up my account and show me what can go".
+description: Produces a read-only cleanup analysis of a KlickTipp account in four groups — orphaned tags, technical or campaign-relevant tags, likely duplicate contacts and inactive contacts — plus an inventory of the account's own custom fields, with clear criteria, dependencies and a prioritised recommendation, then carries out only single confirmed steps such as deleting an orphaned manual tag, marking inactive contacts with a tag or setting up the passive-contacts setting. Use when someone wants to clean up, tidy or declutter their KlickTipp account, asks which tags can go, how many inactive contacts or duplicates they have, or what to remove, even if they only say "clean up my account and show me what can go".
 ---
 
 # KlickTipp account cleanup
 
 The analysis changes nothing. It sorts the account into four groups, each with a stated criterion,
-and ends with a recommendation. Every change afterwards is a separate step the customer confirms
+lists the account's own custom fields, and ends with a recommendation. Every change afterwards is a
+separate step the customer confirms
 for named objects, after a preview.
 
 ```
-read tags + settings + duplicates + newsletters → four groups → report → confirmed single steps
+read tags + settings + duplicates + newsletters + fields → four groups + field inventory → report → confirmed single steps
 ```
 
 ## Ground rules
@@ -30,8 +31,9 @@ read tags + settings + duplicates + newsletters → four groups → report → c
 - [ ] 2 Tag inventory
 - [ ] 3 Duplicates
 - [ ] 4 Inactive contacts
-- [ ] 5 Report in four groups
-- [ ] 6 Offer confirmed steps
+- [ ] 5 Custom fields
+- [ ] 6 Report
+- [ ] 7 Offer confirmed steps
 ```
 
 ### 1 Account and settings
@@ -81,7 +83,7 @@ Report its name, the months, and its `contactCount` from `get-tag`. Inactive con
 marked; no further tagging is needed. Name the limits: automatic opens by mail apps (such as Apple
 Mail Privacy Protection) make some inactive contacts look active.
 
-**Not set:** say so, and offer to set it up (step 6). Contacts on tags that look like an inactivity
+**Not set:** say so, and offer to set it up (step 7). Contacts on tags that look like an inactivity
 marker are no current count: nobody can tell from the account who set them or when.
 For a list today, offer an approximation and say its cost first: read sent newsletters of the same
 period (`search-newsletters`, status sent); if none were sent, say an approximation is not possible.
@@ -91,14 +93,28 @@ but never opened or clicked are likely inactive. Call it an approximation and na
 plus: automation emails are not counted, and the sign-up date cannot be read, so contacts who joined
 late look inactive.
 
-### 5 Report
+### 5 Custom fields
+
+List the account's own fields with `search-custom-fields` (`onlyWritable: true`, `limit: 200`,
+following `nextCursor`), and all webhooks with `search-webhooks` (pages by `offset`). A webhook sends
+an own field when its `settings.fields` contain `CustomField<ID>`; one with `sendingMode: "all"`
+sends every field. That is the only use the read tools show. They show neither the number of contacts
+with a value nor use in forms, emails, automations or other objects. So write "webhook <name>; other
+use: unknown" or "use: unknown", and "filled: unknown" for every field. Never call a field unused or
+empty, never put it on a delete list, and do not judge by its name. Near-identical names are a hint,
+as with tags.
+
+### 6 Report
 
 Four headed groups in this order: orphaned tags, technical / campaign-relevant tags, likely duplicates,
-inactive contacts. Per group: the criterion in one line, the count, the objects (tags with name and
+inactive contacts, then the field inventory: the number of own fields by type, the fields a webhook
+sends (name, ID, webhooks), near-identical names, and one line that use and filling of all fields are
+unknown; the full list on request. Per group: the criterion in one line, the count, the objects (tags with name and
 ID), unsure cases marked; for orphaned tags add that deleting them is permanent. Then a prioritised recommendation (safest first: orphaned tags with no
-contacts; then inactive handling; duplicates in the app; unsure tags last) and what could not be read.
+contacts; then inactive handling; duplicates in the app; unsure tags last; fields appear in no
+recommendation) and what could not be read, including field use and filling.
 
-### 6 Offer confirmed steps
+### 7 Offer confirmed steps
 
 Offer only these. Each needs its own confirmation for named objects after the preview shown.
 
@@ -109,7 +125,7 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 | Mark inactive contacts (approximation only, when the customer wants a list today) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it, and that it is a one-off snapshot: a later open does not remove it | `create-manual-tag`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes; above 200 pairs the rest is queued, so repeat the preview until nothing is pending and never confirm twice |
 
 Not offered here: deleting or unsubscribing contacts (ground rule 4; a single named contact →
-`contacts`). Route to the app: merging or rejecting duplicates, renaming or merging tags.
+`contacts`), and deleting custom fields (a named field the customer wants gone → `custom-fields`). Route to the app: merging or rejecting duplicates, renaming or merging tags.
 
 ## Known behaviour worth telling the user
 
@@ -118,7 +134,7 @@ Not offered here: deleting or unsubscribing contacts (ground rule 4; a single na
 ## Boundaries
 
 Single tags, their assignment and meaning → `tags`. Single contacts, deleting or unsubscribing one,
-duplicates of one contact, pending double opt-in contacts → `contacts`. Unused custom fields →
-`custom-fields`. Excluding inactive contacts from a send → `newsletter`. A
+duplicates of one contact, pending double opt-in contacts → `contacts`. Changing or deleting a
+named custom field → `custom-fields`. Excluding inactive contacts from a send → `newsletter`. A
 re-engagement campaign → `automation`. Bounce and spam diagnosis → `deliverability-check`. Account
 statistics → `dashboard`.

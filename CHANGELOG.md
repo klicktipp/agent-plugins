@@ -7,6 +7,18 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.37.1 — 2026-12-18
+
+- **`account-cleanup` lists the account's own custom fields** (MCAEM-242). A new step reads the
+  field definitions (`search-custom-fields`, `onlyWritable: true`, following `nextCursor`) and all
+  webhooks (`search-webhooks`). A webhook whose `settings.fields` contain `CustomField<ID>` sends
+  that field; one with `sendingMode: "all"` sends every field. That is the only use the read tools
+  show: neither the number of contacts with a value nor use in forms, emails or automations can be
+  read. The report therefore marks every field's filling, and every other use, as unknown, never
+  calls a field unused or empty, and puts no field on a delete list or in the recommendation. It
+  gives the number of fields by type, the fields a webhook sends and near-identical names; the full
+  list on request. Changing or deleting a named field stays with `custom-fields`.
+
 ## 0.37.0 — 2026-12-02
 
 - **`email` references point at files that exist.** Six links in `references/authoring.md`,
