@@ -7,6 +7,34 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.37.1 — 2026-12-18
+
+- **`account-cleanup` lists the account's own custom fields** (MCAEM-242). A new step reads the
+  field definitions (`search-custom-fields`, `onlyWritable: true`, following `nextCursor`) and all
+  webhooks (`search-webhooks`). A webhook whose `settings.fields` contain `CustomField<ID>` sends
+  that field; one with `sendingMode: "all"` sends every field. That is the only use the read tools
+  show: neither the number of contacts with a value nor use in forms, emails or automations can be
+  read. The report therefore marks every field's filling, and every other use, as unknown, never
+  calls a field unused or empty, and puts no field on a delete list or in the recommendation. It
+  gives the number of fields by type, the fields a webhook sends and near-identical names; the full
+  list on request. Changing or deleting a named field stays with `custom-fields`.
+- **Passive-contact setup asks twice** (MCAEM-587). In acceptance testing the agent created the
+  universal tag without asking and changed the setting in the same turn. `tags` now makes it two
+  confirmed steps: the new tag (name, universal, unused) first, then the setting with old and new
+  tag, months and what the tag starts. Asking for the setup, or a yes to the tag, does not approve
+  the setting. The `account-cleanup` row for this step says the same.
+- **Deleting tags always takes a list and a separate yes** (MCAEM-242). "Delete all tags with 0
+  contacts" was read as the confirmation, so orphaned tags were deleted without a question.
+  `account-cleanup` and `tags` now show every tag concerned first and delete only after a yes in a
+  later message. Tags whose name or description points to an external tool, a purchase, a consent
+  or an unsubscribe reason never go on the `account-cleanup` list, and that skill no longer offers
+  to delete contacts. An answer that names only some of the listed tags for deletion is the yes for
+  exactly those, and one that excepts some is the yes for the other tags the question proposed to
+  delete, never for a tag the agent advised against; a tag that was not on the list needs an updated
+  list and a new question.
+- **`tags` names assigning, removing and deleting in its description**, so that a short "delete tag
+  X" loads the skill.
+
 ## 0.37.0 — 2026-12-02
 
 - **`email` references point at files that exist.** Six links in `references/authoring.md`,
