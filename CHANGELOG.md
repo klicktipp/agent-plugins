@@ -7,6 +7,22 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.37.2 — 2026-12-22
+
+- **`tags` says what choosing a tag for inactive contacts sets off** (MCAEM-522). The first nightly
+  run can tag many contacts at once; before the tag is chosen, the skill names the automations it
+  could start and warns that they may start for all of these contacts together.
+- **A multidimensional tag leads to a new universal one by default.** The skill first names what
+  uses the multidimensional tag, because none of that reacts to a new tag. The user decides the
+  period; it proposes 6 months if they name none. A named tag is looked up without a `multiValue`
+  filter, so a multidimensional one is found too.
+- **`search-tags` pages in full.** The tool notes say to follow `nextCursor` before calling a list
+  complete.
+- **`tags` can assign a multidimensional tag** (MCAEM-607). The skill asked for the intended
+  reference without saying how to find it, so the in-app chat created the tag and did not assign it.
+  It now confirms the reference with `get-contact`, never asks the user for a reference ID, and
+  changes nothing if no reference can be confirmed.
+
 ## 0.37.0 — 2026-12-02
 
 - **`email` references point at files that exist.** Six links in `references/authoring.md`,
